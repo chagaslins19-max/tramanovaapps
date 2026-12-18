@@ -311,14 +311,15 @@
           <h2 id="t-pedir">Não achou o que procurava? Peça um app.</h2>
           <p>Conte qual aplicativo você gostaria de ver na nossa loja. As melhores ideias podem virar o próximo item da prateleira.</p>
         </div>
-        <form id="f" novalidate>
+        <form id="f" novalidate style="position:relative">
           <div class="two">
             <label for="f-nome">Seu nome<input id="f-nome" name="nome" autocomplete="name" required></label>
             <label for="f-tipo">Você quer um<select id="f-tipo" name="tipo"><option>Aplicativo</option><option>Site</option></select></label>
           </div>
           <label for="f-ideia">Qual é a ideia?<textarea id="f-ideia" name="ideia" required placeholder="Ex.: um app para organizar meus horários de estudo"></textarea></label>
           <label for="f-contato">Como falamos com você? (opcional)<input id="f-contato" name="contato" placeholder="E-mail ou WhatsApp"></label>
-          <button class="btn main" type="submit">Enviar pedido</button>
+          <input type="text" name="site" id="f-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+          <button class="btn main" type="submit" id="f-send">Enviar pedido</button>
           <div class="ok" id="f-ok" role="status"></div>
         </form>
       </div>
@@ -449,33 +450,25 @@
     $('dl-x').addEventListener('click', () => $('dl').close());
     $('dl').addEventListener('click', e => { if (e.target===$('dl')) $('dl').close(); });
 
-    // Pedido de app: defina CONTATO com o e-mail que recebe os pedidos.
-    const CONTATO = '';
-    $('f').addEventListener('submit', e => {
+    // Pedido de app: enviado ao WhatsApp da TramaNova pelo serviço em pedidos/worker.js.
+    // O número fica guardado no Cloudflare e não aparece no site.
+    const ENDPOINT = 'https://pedidos.tramanovaapps.com.br';
+    $('f').addEventListener('submit', async e => {
       e.preventDefault();
-      const f = e.target, ok = $('f-ok');
-      if (!f.nome.value.trim() || !f.ideia.value.trim()) { ok.className='ok show'; ok.textContent='Preencha seu nome e a ideia do app.'; return; }
-      const texto = `Pedido de ${f.tipo.value.toLowerCase()} para a loja TramaNova\n\nNome: ${f.nome.value.trim()}\nIdeia: ${f.ideia.value.trim()}\nContato: ${f.contato.value.trim() || 'não informado'}`;
-      ok.className = 'ok show';
-      ok.innerHTML = '';
-      const p = document.createElement('p');
-      if (CONTATO) {
-        const a = document.createElement('a');
-        a.className = 'btn main';
-        a.href = `mailto:${CONTATO}?subject=${encodeURIComponent('Pedido de app para a loja')}&body=${encodeURIComponent(texto)}`;
-        a.textContent = 'Abrir meu e-mail para enviar';
-        p.textContent = `Seu pedido está pronto. Toque abaixo para enviar pelo seu e-mail, ou copie e mande para ${CONTATO}.`;
-        ok.append(p, a);
-        location.href = a.href;
-      } else {
-        p.textContent = 'Seu pedido está pronto. Copie o texto para enviar à equipe.';
-        ok.append(p);
+      const f = e.target, ok = $('f-ok'), btn = $('f-send');
+      const msg = t => { ok.className = 'ok show'; ok.textContent = t; };
+      if (!f.nome.value.trim() || !f.ideia.value.trim()) return msg('Preencha seu nome e a ideia do app.');
+      const dados = {nome:f.nome.value, tipo:f.tipo.value, ideia:f.ideia.value, contato:f.contato.value, site:f.site.value};
+      btn.disabled = true; btn.textContent = 'Enviando...';
+      try {
+        const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(dados)});
+        if (!r.ok) throw 0;
+        msg('Pedido enviado! Vamos ler sua ideia e responder pelo contato que você deixou.');
+        f.reset();
+      } catch {
+        msg('Não deu para enviar agora. Tente de novo em alguns minutos.');
       }
-      const c = document.createElement('button');
-      c.type = 'button'; c.className = 'btn ghost'; c.style.cssText = 'background:var(--card);color:var(--ink);border:1px solid var(--line)';
-      c.textContent = 'Copiar pedido';
-      c.addEventListener('click', () => navigator.clipboard.writeText(texto).then(() => c.textContent = 'Copiado', () => c.textContent = 'Não deu para copiar'));
-      ok.append(c);
+      btn.disabled = false; btn.textContent = 'Enviar pedido';
     });
 
     // Calculadora de orçamento: ajuste os valores (em reais) aqui.
