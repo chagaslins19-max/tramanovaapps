@@ -3,216 +3,350 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07071f">
-  <meta name="description" content="Conheça a TramaNova Apps e seus aplicativos. Abra o PDF Studium na Web para ler PDFs e estudar com inteligência artificial.">
+  <meta name="theme-color" content="#f3ebe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1524" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="A loja da TramaNova Apps: aplicativos por categoria e jogos. Abra o PDF Studium na Web para ler PDFs e estudar com inteligência artificial.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="TramaNova Apps | Tecnologia que transforma ideias">
-  <meta property="og:description" content="Conheça nossos aplicativos. O PDF Studium já está disponível na Web para leitura de PDFs e estudo com inteligência artificial.">
+  <meta property="og:title" content="TramaNova Apps | Loja de apps e jogos">
+  <meta property="og:description" content="Navegue pelas prateleiras de aplicativos e jogos da TramaNova Apps. O PDF Studium já está disponível na Web.">
   <meta property="og:image" content="https://tramanovaapps.com.br/assets/tramanova-banner.png">
   <meta property="og:url" content="https://tramanovaapps.com.br/">
   <link rel="canonical" href="https://tramanovaapps.com.br/">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.png" type="image/png">
-  <title>TramaNova Apps — Aplicativos e soluções digitais</title>
+  <title>TramaNova Apps — Loja de apps e jogos</title>
+  <meta name="claude:search" content="Site da TramaNova Apps no formato de loja de aplicativos. Os apps ficam em prateleiras por categoria (estudos e produtividade) e há uma prateleira de jogos, com busca, filtros e uma janela de detalhes para cada app. Visual aconchegante com tons de areia, ameixa e laranja, prateleiras de madeira e ícones grandes, parecido com uma app store.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
   <style>
-    :root {color-scheme:dark; --bg:#07071a; --panel:#10112c; --panel-2:#111431; --text:#f6f6ff; --muted:#b6b9d3; --blue:#2476ff; --cyan:#3ce7ff; --purple:#a14cff; --line:rgba(196,202,255,.15); }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0; min-width:300px; font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-    a{color:inherit} a:focus-visible{outline:3px solid #4ce4fc; outline-offset:5px; border-radius:8px}
-    .skip-link{position:absolute;top:-80px;left:16px;z-index:10;padding:12px 18px;background:#eef0ff;color:#07071a;border-radius:8px}.skip-link:focus{top:12px}
-    .background{pointer-events:none;position:absolute;inset:0 0 auto;height:930px;overflow:hidden;z-index:-1;background:radial-gradient(ellipse 50% 35% at 80% 28%,rgba(33,73,242,.20),transparent 80%),radial-gradient(ellipse 45% 35% at 10% 5%,rgba(119,42,236,.20),transparent 83%)}
-    .background:after{content:"";position:absolute;width:650px;height:650px;top:95px;right:-365px;border:1px solid rgba(135,119,255,.12);border-radius:50%;box-shadow:0 0 0 75px rgba(100,95,240,.022),0 0 0 154px rgba(100,95,240,.015)}
-    .container{width:min(1120px,calc(100% - 48px));margin:0 auto}
-    .site-header{border-bottom:1px solid var(--line);backdrop-filter:blur(12px); background:rgba(7,7,26,.65)}
-    .nav{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:inline-flex;align-items:center;gap:13px;text-decoration:none;font-size:1.12rem;font-weight:790;letter-spacing:-.025em;white-space:nowrap}
-    .brand img{width:43px;height:43px;object-fit:cover;border-radius:12px}
-    .brand .apps{font-weight:450;color:#cdd0e8}
-    .nav-links{display:flex;align-items:center;gap:31px}
-    .nav-links a{font-size:.89rem;text-decoration:none;color:#cbd0e5;font-weight:570;transition:color .2s}
-    .nav-links a:hover{color:white}
-    .nav-links .nav-cta{padding:10px 16px;border-radius:999px;background:rgba(65,93,229,.16);border:1px solid rgba(113,134,255,.3);color:#eef0ff}
-    .hero{padding:92px 0 92px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:55px}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:#adc3ff;font-weight:800}
-    .eyebrow:before{content:"";width:8px;height:8px;display:inline-block;background:#4ce6fb;border-radius:50%;box-shadow:0 0 15px rgba(76,230,251,.82)}
-    h1,h2,h3,p{margin-top:0}
-    h1{margin-bottom:24px;margin-top:19px;font-size:clamp(2.55rem,5.5vw,4.7rem);line-height:1.08;letter-spacing:-.06em;font-weight:820}
-    h1 span,.highlight{background:linear-gradient(100deg,#6beaff 5%,#638cff 47%,#b573ff 91%);color:transparent;background-clip:text;-webkit-background-clip:text}
-    .lead{font-size:1.09rem;color:var(--muted);max-width:500px;margin-bottom:32px}
-    .buttons{display:flex;flex-wrap:wrap;gap:13px}
-    .button{display:inline-flex;align-items:center;justify-content:center;gap:11px;text-decoration:none;font-size:.96rem;line-height:1.2;font-weight:740;padding:16px 22px;border-radius:15px;border:1px solid transparent;transition:transform .2s,background-color .2s,box-shadow .2s}
-    .button:hover{transform:translateY(-2px)}
-    .button.primary{background:linear-gradient(100deg,#1980ff 0%,#6154f5 72%,#7d40f5 100%);box-shadow:0 10px 36px rgba(50,70,237,.23);color:#fff}
-    .button.secondary{border-color:var(--line);background:rgba(255,255,255,.035);color:#f0f1ff}
-    .button svg{width:18px;height:18px;flex:none}
-    .hero-visual{position:relative;isolation:isolate}
-    .hero-visual:before{content:"";position:absolute;inset:17% 0;z-index:-1;filter:blur(50px);background:linear-gradient(80deg,rgba(29,83,255,.30),rgba(178,63,252,.25));border-radius:50%}
-    .banner-frame{padding:7px;border:1px solid rgba(133,143,252,.26);border-radius:22px;background:linear-gradient(130deg,rgba(73,95,247,.15),rgba(143,48,232,.15));box-shadow:0 25px 80px rgba(0,0,0,.35)}
-    .banner-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:15px}
-    .visual-label{position:absolute;left:-27px;bottom:-29px;display:flex;align-items:center;gap:12px;background:rgba(19,21,56,.97);border:1px solid rgba(129,132,227,.27);border-radius:14px;padding:12px 16px;box-shadow:0 20px 40px rgba(0,0,0,.27)}
-    .visual-label img{width:43px;height:43px;border-radius:11px}
-    .visual-label b{display:block;font-size:.86rem}.visual-label span{display:block;color:#b6c0da;font-size:.72rem}
-    .section-divider{border:0;border-top:1px solid var(--line);margin:0}
-    .section{padding:91px 0}
-    .section-heading{max-width:660px;margin-bottom:37px}
-    .kicker{display:block;color:#93a9ff;letter-spacing:.12em;font-size:.77rem;font-weight:760;text-transform:uppercase;margin-bottom:12px}
-    h2{font-size:clamp(1.95rem,4vw,2.55rem);line-height:1.16;letter-spacing:-.04em;margin-bottom:16px}
-    .section-heading p{color:var(--muted);font-size:1.02rem;max-width:600px;margin-bottom:0}
-    .app-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;padding:40px;border:1px solid rgba(209,174,112,.28);border-radius:27px;background:linear-gradient(90deg,#0b1622ed,#0b1622b0),url('assets/n-studium-theme.jpg') center/cover no-repeat;overflow:hidden;color:#f3eee4;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .app-tag{display:inline-flex;border:1px solid rgba(209,174,112,.3);border-radius:999px;padding:6px 11px;font-size:.7rem;font-weight:650;color:#d1ae70;background:rgba(209,174,112,.06);letter-spacing:.04em;margin-bottom:14px}
-    .app-card h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:#f0d7a8;font-size:2.1rem;letter-spacing:-.035em;margin-bottom:13px;line-height:1.2}
-    .app-card p{color:#b8c2cc;max-width:430px;margin-bottom:26px}
-    .app-card .button.primary{background:#f0d7a8;color:#17212b;border-color:#f0d7a8;border-radius:13px;box-shadow:0 4px 20px rgba(209,174,112,.07)}
-    .app-card .button.primary:hover{background:#ffe7bd;color:#101924;transform:none}
-    .app-card a:focus-visible{outline-color:#f0d7a8}
-    .app-art{min-height:250px;border:1px solid rgba(157,145,99,.35);border-radius:19px;display:grid;place-items:center;position:relative;overflow:hidden;background:rgba(16,32,46,.96);padding:24px}
-    .nstudium-brand{display:flex;flex-direction:column;align-items:center;gap:10px}
-    .nstudium-brand img{display:block;width:172px;height:172px;object-fit:contain}
-    .nstudium-brand span{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;line-height:1.2;letter-spacing:-.035em;color:#f0d7a8}
-    .app-card + .app-card{margin-top:28px}
-    .pdf-card{background:linear-gradient(125deg,#101d38,#152c45);border-color:rgba(94,181,255,.4)}
-    .pdf-card h3{font-family:inherit;font-weight:750;color:#e7f4ff}
-    .pdf-card .app-tag{color:#a1dbff;border-color:#509edc;background:#153454}
-    .pdf-card .app-art{background:#142742;border-color:#376080}
-    .pdf-card .button.primary{background:#b6e4ff;color:#102943;border-color:#b6e4ff}
-    .pdf-card .button.primary:hover{background:#d3efff;color:#102943}
-    .pdf-card .pdf-note{font-size:.82rem;line-height:1.55;margin:18px 0 0;color:#bbd3e5}
-    .pdf-brand{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-    .pdf-brand img{width:172px;height:172px;object-fit:contain;border-radius:28px}
-    .pdf-brand span{color:#d3ecff;font-weight:650}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}
-    .about p{color:var(--muted);font-size:1.02rem;max-width:590px}
-    .about-points{display:grid;gap:13px}
-    .about-point{padding:18px 20px;border-radius:15px;background:rgba(255,255,255,.025);border:1px solid var(--line);display:flex;align-items:flex-start;gap:13px}
-    .about-point .badge{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;background:rgba(50,91,220,.19);color:#9bdcff;font-weight:800}
-    .about-point strong{display:block;font-size:.93rem;margin-bottom:1px}
-    .about-point p{font-size:.83rem;margin:0}
-    .bottom-cta{padding:37px 40px;display:flex;align-items:center;justify-content:space-between;gap:25px;border-radius:22px;background:linear-gradient(110deg,rgba(32,64,174,.24),rgba(101,29,177,.2));border:1px solid rgba(120,142,255,.22)}
-    .bottom-cta h2{font-size:1.6rem;margin-bottom:6px}.bottom-cta p{color:#c4c9e3;margin-bottom:0}
-    footer{border-top:1px solid var(--line);padding:30px 0;color:#a6acc8;font-size:.84rem}
-    .footer-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    .footer-row a{color:#c4d1ff;text-underline-offset:3px}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:46px;padding:67px 0 84px}.hero-visual{max-width:670px;width:100%;margin:0 auto}.visual-label{left:10px;bottom:-24px}.app-card,.about{grid-template-columns:1fr}.app-art{min-height:220px;order:-1}.app-card{padding:28px}.bottom-cta{align-items:flex-start;flex-direction:column}.nav-links{gap:16px}}
-    @media(max-width:540px){.container{width:min(100% - 34px,1120px)}.nav{min-height:74px}.brand{font-size:1rem;gap:10px}.brand img{width:39px;height:39px}.nav-links a:not(.nav-cta){display:none}.nav-links .nav-cta{font-size:.75rem;padding:8px 12px}h1{font-size:2.73rem}.lead{font-size:1rem}.hero{padding-top:48px;gap:36px}.section{padding:66px 0}.app-card{padding:22px;border-radius:20px}.bottom-cta{padding:28px 23px}.buttons .button{flex:1}.app-art{min-height:205px}.visual-label{position:static;margin-top:12px;width:max-content;max-width:100%}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
+    :root{
+      color-scheme:light dark;
+      --bg:light-dark(#f3ebe0,#1c1524);
+      --bg2:light-dark(#eadfce,#241b2e);
+      --card:light-dark(#fffaf3,#2c2236);
+      --ink:light-dark(#2b1a33,#f5ecf7);
+      --muted:light-dark(#6d5a6f,#c5b5c8);
+      --line:light-dark(#dccbb6,#3d3049);
+      --plum:light-dark(#3a2147,#3a2147);
+      --accent:light-dark(#e8602c,#ff8a57);
+      --accent-ink:#fff;
+      --wood1:light-dark(#c9915b,#7a4f31);
+      --wood2:light-dark(#a66c3a,#5a3820);
+      --wood3:light-dark(#8a5428,#432815);
+      --shadow:light-dark(rgba(74,40,20,.16),rgba(0,0,0,.45));
+    }
+    :root[data-theme=light]{color-scheme:light}
+    :root[data-theme=dark]{color-scheme:dark}
+    *{box-sizing:border-box;min-width:0}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",ui-sans-serif,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+    img{max-width:100%}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+    h1,h2,h3{font-family:Nunito,ui-rounded,"Segoe UI",sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+    p{margin:0}
+    .wrap{width:min(1240px,100%);margin:0 auto;padding-inline:max(5vw,16px)}
+    .skip{position:absolute;left:16px;top:-80px;z-index:30;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px}.skip:focus{top:12px}
+
+    /* Cabeçalho */
+    header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;gap:20px;min-height:72px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:800 1.15rem Nunito,sans-serif;white-space:nowrap}
+    .brand img{width:42px;height:42px;border-radius:12px}
+    .brand span{font-weight:600;color:var(--muted)}
+    .search{flex:1;max-width:420px;margin-left:auto;position:relative}
+    .search input{width:100%;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px "Nunito Sans",sans-serif;padding:0 18px 0 44px}
+    .search svg{position:absolute;left:15px;top:13px;width:20px;height:20px;color:var(--muted)}
+    .links{display:flex;gap:6px}
+    .links a{text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;color:var(--muted)}
+    .links a:hover{background:var(--bg2);color:var(--ink)}
+
+    /* Vitrine */
+    .hero{background:var(--plum);color:#fbeefa;position:relative;overflow:hidden}
+    .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,72px)}
+    .hero:before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,160,100,.35),transparent 70%)}
+    .hero h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;margin:14px 0 16px}
+    .hero p.lead{font-size:1.1rem;color:#e6d3e6;max-width:30em;margin-bottom:26px}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
+    .pill i{width:8px;height:8px;border-radius:50%;background:#ffb27a}
+    .btns{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:800 1rem Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.main{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px rgba(232,96,44,.35)}
+    .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+
+    /* Estante ilustrada */
+    .case{position:relative;background:linear-gradient(160deg,#4b2c5c,#2e1838);border-radius:28px;padding:22px 22px 30px;box-shadow:inset 0 0 0 10px #5c3a2a,inset 0 0 0 12px #3d2518,0 30px 60px rgba(0,0,0,.35)}
+    .case .row{display:flex;align-items:flex-end;justify-content:space-around;gap:12px;height:clamp(110px,14vw,150px);padding-inline:14px;position:relative}
+    .case .row:after{content:"";position:absolute;left:-12px;right:-12px;bottom:-14px;height:16px;border-radius:4px;background:linear-gradient(#d39a62,#8a5428);box-shadow:0 10px 14px rgba(0,0,0,.4)}
+    .case .row+.row{margin-top:30px}
+    .case .lamp{position:absolute;left:50%;top:0;width:60%;height:70%;transform:translateX(-50%);background:radial-gradient(ellipse at top,rgba(255,200,140,.28),transparent 70%);pointer-events:none}
+    .case figure{margin:0;display:grid;justify-items:center;gap:6px;position:relative}
+    .case figure img{width:clamp(64px,8vw,92px);height:clamp(64px,8vw,92px);border-radius:24%;object-fit:cover;background:#fff;box-shadow:0 10px 18px rgba(0,0,0,.35)}
+    .case figcaption{font:700 .8rem Nunito,sans-serif;color:#f1dcef;white-space:nowrap}
+    .box{width:clamp(58px,7vw,80px);aspect-ratio:3/4;border-radius:10px;display:grid;place-items:center;box-shadow:0 10px 18px rgba(0,0,0,.35);position:relative}
+    .box svg{width:55%;height:55%}
+    .box.a{background:linear-gradient(160deg,#ff9a5c,#e8602c)}
+    .box.b{background:linear-gradient(160deg,#7dd3c0,#3e9c8f)}
+    .box.c{background:linear-gradient(160deg,#ffd36e,#e9a93a)}
+    .plant{width:44px;height:70px}
+    .soon{position:absolute;top:-8px;right:-10px;background:#fff;color:#3a2147;font:800 .66rem Nunito,sans-serif;padding:3px 7px;border-radius:999px}
+
+    /* Filtros */
+    .bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:28px 6px}
+    .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 .95rem "Nunito Sans",sans-serif;cursor:pointer}
+    .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+    /* Prateleiras */
+    .shelf{padding-block:28px 18px}
+    .shelf-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .shelf-head h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:900}
+    .shelf-head p{color:var(--muted)}
+    .arrows{display:flex;gap:8px}
+    .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;cursor:pointer}
+    .track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 26px;scrollbar-width:none;position:relative}
+    .track::-webkit-scrollbar{display:none}
+    .ledge{height:18px;margin-top:-14px;border-radius:6px;background:linear-gradient(var(--wood1),var(--wood2) 60%,var(--wood3));box-shadow:0 12px 18px var(--shadow)}
+    .tile{flex:0 0 clamp(220px,26vw,270px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:12px;align-content:start;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:transform .18s,box-shadow .18s;box-shadow:0 6px 16px var(--shadow)}
+    .tile:hover{transform:translateY(-4px);box-shadow:0 14px 28px var(--shadow)}
+    .tile .ic{width:72px;height:72px;border-radius:20px;object-fit:cover;background:#fff;box-shadow:0 6px 14px var(--shadow)}
+    .tile h3{font-size:1.2rem;font-weight:800}
+    .tile .cat{color:var(--muted);font-size:.9rem}
+    .tile .desc{font-size:.95rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .tile .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+    .tag{white-space:nowrap;font:700 .78rem "Nunito Sans",sans-serif;padding:4px 10px;border-radius:999px;background:var(--bg2);color:var(--muted)}
+    .get{font:800 .9rem Nunito,sans-serif;padding:8px 16px;border-radius:999px;background:var(--accent);color:#fff}
+    .tile.ghost{background:transparent;border-style:dashed;box-shadow:none;cursor:default}
+    .tile.ghost:hover{transform:none}
+    .tile.ghost .ic{display:grid;place-items:center;background:var(--bg2);box-shadow:none}
+    .tile.ghost .ic svg{width:36px;height:36px;color:var(--muted)}
+    .tile.game .ic{display:grid;place-items:center}
+    .tile.game .ic svg{width:40px;height:40px}
+    .empty{color:var(--muted);padding:30px 0}
+
+    /* Sobre */
+    .about{background:var(--bg2);margin-top:40px}
+    .about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding-block:clamp(40px,6vw,80px);align-items:center}
+    .about h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;margin-bottom:16px}
+    .about p{color:var(--muted);margin-bottom:12px;max-width:34em}
+    .facts{display:grid;gap:14px}
+    .fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+    .fact svg{flex:none;width:30px;height:30px;color:var(--accent)}
+    .fact strong{display:block;font-family:Nunito,sans-serif;font-size:1.05rem}
+    .fact span{color:var(--muted);font-size:.95rem}
+
+    footer{background:var(--plum);color:#e6d3e6;padding-block:30px;font-size:.92rem}
+    footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+    footer a{color:#ffc39c}
+
+    /* Detalhes */
+    dialog{width:min(560px,calc(100% - 32px));border:0;border-radius:26px;padding:0;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+    dialog::backdrop{background:rgba(30,16,36,.55);backdrop-filter:blur(3px)}
+    .dl-top{display:flex;gap:18px;align-items:center;padding:24px 24px 0}
+    .dl-top img{width:96px;height:96px;border-radius:24px;object-fit:cover;background:#fff}
+    .dl-top h3{font-size:1.6rem;font-weight:900}
+    .dl-body{padding:18px 24px 24px;display:grid;gap:14px}
+    .dl-body p{color:var(--muted)}
+    .dl-body ul{margin:0;padding-left:20px;color:var(--muted)}
+    .note{font-size:.85rem;background:var(--bg2);padding:12px 14px;border-radius:14px}
+    .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font-size:1.3rem;cursor:pointer}
+
+    @media(max-width:860px){
+      .hero .wrap,.about .wrap{grid-template-columns:1fr}
+      .links{display:none}
+    }
+    @media(max-width:560px){
+      .brand b{display:none}
+      .search{max-width:none}
+      .arrows{display:none}
+      .case .row{padding-inline:4px;gap:6px}
+      .btns .btn{flex:1 1 auto}
+      .case{padding:16px 10px 26px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.tile{transition:none}.btn:hover,.tile:hover{transform:none}}
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#inicio">Ir para o conteúdo</a>
-  <div class="background" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#inicio" aria-label="TramaNova Apps, voltar ao início">
-        <img src="assets/tramanova-logo.png" width="43" height="43" alt="">
-        <span>TramaNova <span class="apps">Apps</span></span>
+  <a class="skip" href="#loja">Ir para a loja</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="TramaNova Apps, início">
+        <img src="assets/tramanova-logo.png" width="42" height="42" alt="">
+        <b>TramaNova <span>Apps</span></b>
       </a>
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#aplicativos">Aplicativos</a>
-        <a href="#sobre">Sobre nós</a>
-        <a class="nav-cta" href="https://pdf.tramanovaapps.com.br/" target="_blank" rel="noopener noreferrer">Abrir PDF Studium ↗</a>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Buscar apps e jogos" aria-label="Buscar apps e jogos" autocomplete="off">
+      </label>
+      <nav class="links" aria-label="Navegação principal">
+        <a href="#apps">Apps</a>
+        <a href="#jogos">Jogos</a>
+        <a href="#sobre">Sobre</a>
       </nav>
     </div>
   </header>
 
   <main id="inicio">
-    <div class="container">
-      <section class="hero" aria-labelledby="titulo-hero">
+    <section class="hero" aria-labelledby="t-hero">
+      <div class="wrap">
         <div>
-          <div class="eyebrow">Criatividade &amp; tecnologia</div>
-          <h1 id="titulo-hero">Ideias que ganham <span>vida digital.</span></h1>
-          <p class="lead">A TramaNova Apps desenvolve experiências digitais com foco em praticidade, inovação e pessoas.</p>
-          <div class="buttons">
-            <a class="button primary" href="https://pdf.tramanovaapps.com.br/" target="_blank" rel="noopener noreferrer">Abrir PDF Studium <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="button secondary" href="#sobre">Sobre a TramaNova</a>
+          <span class="pill"><i></i>Destaque da loja</span>
+          <h1 id="t-hero">Puxe uma cadeira e escolha seu próximo app.</h1>
+          <p class="lead">Na TramaNova Apps, cada aplicativo e cada jogo tem seu lugar na prateleira. Comece pelo PDF Studium: abra seu PDF e estude com ajuda da inteligência artificial, direto no navegador.</p>
+          <div class="btns">
+            <a class="btn main" href="https://pdf.tramanovaapps.com.br/" target="_blank" rel="noopener noreferrer">Abrir PDF Studium ↗</a>
+            <a class="btn ghost" href="#loja">Ver prateleiras</a>
           </div>
         </div>
-        <div class="hero-visual">
-          <div class="banner-frame">
-            <img src="assets/tramanova-banner.png" width="512" height="288" alt="Identidade visual da TramaNova Apps, com ondas luminosas azuis e roxas" fetchpriority="high">
+        <div class="case" aria-label="Estante com os apps e jogos da TramaNova">
+          <div class="lamp" aria-hidden="true"></div>
+          <div class="row">
+            <figure><img src="assets/pdf-studium-icon.png" width="92" height="92" alt=""><figcaption>PDF Studium</figcaption></figure>
+            <svg class="plant" viewBox="0 0 44 70" aria-hidden="true"><path d="M22 44C10 38 6 24 10 12c8 6 12 18 12 32Z" fill="#6fbf8f"/><path d="M22 44c12-6 16-20 12-32-8 6-12 18-12 32Z" fill="#4f9f72"/><path d="M8 44h28l-4 24H12Z" fill="#e8602c"/><path d="M8 44h28v5H8Z" fill="#ff9a5c"/></svg>
+            <figure><img src="assets/n-studium-logo.png" width="92" height="92" alt=""><figcaption>N Studium</figcaption></figure>
           </div>
-          <div class="visual-label" aria-label="TramaNova Apps, desenvolvimento digital">
-            <img src="assets/tramanova-logo.png" width="43" height="43" alt="">
-            <div><b>TramaNova Apps</b><span>Desenvolvimento digital</span></div>
+          <div class="row">
+            <figure><div class="box a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.2 2L15 14H9l-1.8 2A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4Z" fill="#fff"/><circle cx="16" cy="12" r="1.2" fill="#e8602c"/><path d="M7 11v3M5.5 12.5h3" stroke="#e8602c" stroke-width="1.4" stroke-linecap="round"/></svg><span class="soon">Em breve</span></div><figcaption>Jogos</figcaption></figure>
+            <figure><div class="box b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z" fill="#fff"/></svg></div><figcaption>Novidades</figcaption></figure>
+            <figure><div class="box c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="#fff"/><rect x="13" y="4" width="7" height="7" rx="2" fill="#fff" opacity=".7"/><rect x="4" y="13" width="7" height="7" rx="2" fill="#fff" opacity=".7"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#fff"/></svg></div><figcaption>Apps</figcaption></figure>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+
+    <div id="loja" class="wrap">
+      <div class="bar" role="group" aria-label="Filtrar por categoria" id="chips"></div>
+      <div id="shelves"></div>
     </div>
-    <hr class="section-divider">
 
-    <section id="aplicativos" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="kicker">Nosso ecossistema</span>
-          <h2>Aplicativos com propósito.</h2>
-          <p>Ferramentas para ler, compreender e organizar seus estudos. O PDF Studium já pode ser usado diretamente no navegador.</p>
-        </div>
-        <article class="app-card pdf-card" aria-labelledby="pdf-studium-title">
-          <div>
-            <span class="app-tag">DISPONÍVEL NA WEB · EM PORTUGUÊS</span>
-            <h3 id="pdf-studium-title">PDF Studium</h3>
-            <p>Abra seu PDF, selecione um trecho ou marque uma região da página. Use a inteligência artificial para pedir explicações, tirar dúvidas e criar questões de estudo.</p>
-            <a class="button primary" href="https://pdf.tramanovaapps.com.br/" target="_blank" rel="noopener noreferrer">Abrir PDF Studium ↗</a>
-            <p class="pdf-note">A IA requer login e está sujeita aos limites de uso disponíveis. Para 13 a 17 anos, o acesso depende de autorização por e-mail e supervisão do responsável. Indisponível para menores de 13 anos.</p>
-          </div>
-          <div class="app-art">
-            <div class="pdf-brand">
-              <img src="assets/pdf-studium-icon.png" width="172" height="172" alt="Ícone do PDF Studium" loading="lazy">
-              <span>Seu PDF, com apoio para estudar.</span>
-            </div>
-          </div>
-        </article>
-        <article class="app-card" aria-labelledby="nstudium-title">
-          <div>
-            <span class="app-tag">EDUCAÇÃO &amp; INTELIGÊNCIA ARTIFICIAL</span>
-            <h3 id="nstudium-title">N Studium</h3>
-            <p>Uma plataforma de estudos com recursos de inteligência artificial, questões e revisões para apoiar sua aprendizagem.</p>
-            <a class="button primary" href="https://nstudium.com.br" target="_blank" rel="noopener noreferrer">
-              Conhecer N Studium
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-          <div class="app-art">
-            <div class="nstudium-brand">
-              <img src="assets/n-studium-logo.png" width="172" height="172" alt="Logotipo oficial do N Studium" loading="lazy">
-              <span aria-hidden="true">N Studium</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-    <hr class="section-divider">
-
-    <section id="sobre" class="section">
-      <div class="container about">
+    <section id="sobre" class="about" aria-labelledby="t-sobre">
+      <div class="wrap">
         <div>
-          <span class="kicker">Sobre nós</span>
-          <h2>Tecnologia pensada para o mundo real.</h2>
-          <p>A TramaNova Apps é uma marca de desenvolvimento de aplicativos e soluções digitais. Nosso foco é criar ferramentas que combinem simplicidade, funcionalidade e uma experiência de uso agradável.</p>
-          <p>Este é o espaço oficial para apresentar nossos projetos e conectar você às páginas de cada aplicativo.</p>
+          <h2 id="t-sobre">Uma loja pequena, feita com cuidado.</h2>
+          <p>A TramaNova Apps é uma marca de desenvolvimento de aplicativos, jogos e soluções digitais. Nosso foco é criar ferramentas que combinem simplicidade, funcionalidade e uma experiência de uso agradável.</p>
+          <p>Aqui você encontra todos os nossos projetos organizados como numa loja: por categoria, com um clique para conhecer e abrir cada um.</p>
         </div>
-        <div class="about-points">
-          <div class="about-point"><span class="badge" aria-hidden="true">01</span><div><strong>Experiência de uso</strong><p>Interfaces claras e recursos pensados para o dia a dia.</p></div></div>
-          <div class="about-point"><span class="badge" aria-hidden="true">02</span><div><strong>Inovação aplicada</strong><p>Uso de tecnologia para transformar ideias em soluções úteis.</p></div></div>
-          <div class="about-point"><span class="badge" aria-hidden="true">03</span><div><strong>Um espaço para crescer</strong><p>Uma marca que reúne projetos digitais atuais e futuros.</p></div></div>
+        <div class="facts">
+          <div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" fill="currentColor"/></svg><div><strong>Experiência de uso</strong><span>Interfaces claras e recursos pensados para o dia a dia.</span></div></div>
+          <div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><strong>Inovação aplicada</strong><span>Tecnologia para transformar ideias em soluções úteis.</span></div></div>
+          <div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10h-5v-6H9v6Z" fill="currentColor"/></svg><div><strong>Sempre crescendo</strong><span>Novos apps e jogos chegam às prateleiras com o tempo.</span></div></div>
         </div>
-      </div>
-    </section>
-
-    <section class="container" aria-label="Abra o PDF Studium" style="padding-bottom:88px">
-      <div class="bottom-cta">
-        <div><h2>Comece pelo seu próximo PDF.</h2><p>Abra o PDF Studium no navegador e conheça os recursos.</p></div>
-        <a class="button primary" href="https://pdf.tramanovaapps.com.br/" target="_blank" rel="noopener noreferrer">Abrir PDF Studium ↗</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-row">
+    <div class="wrap">
       <span>© 2026 TramaNova Apps. Todos os direitos reservados.</span>
-      <span><a href="https://nstudium.com.br" target="_blank" rel="noopener noreferrer">Site oficial do N Studium ↗</a></span>
+      <span><a href="https://pdf.tramanovaapps.com.br/" target="_blank" rel="noopener noreferrer">PDF Studium ↗</a> · <a href="https://nstudium.com.br" target="_blank" rel="noopener noreferrer">N Studium ↗</a></span>
     </div>
   </footer>
+
+  <dialog id="dl" aria-labelledby="dl-title">
+    <button class="x" id="dl-x" aria-label="Fechar">×</button>
+    <div class="dl-top"><img id="dl-img" alt=""><div><h3 id="dl-title"></h3><span class="tag" id="dl-tag"></span></div></div>
+    <div class="dl-body" id="dl-body"></div>
+  </dialog>
+
+  <script>
+  {
+    const apps = [
+      {id:'pdf', name:'PDF Studium', icon:'assets/pdf-studium-icon.png', cats:['estudos','produtividade'], cat:'Estudos · Produtividade', tag:'Disponível na Web',
+       desc:'Abra seu PDF, selecione um trecho ou marque uma região da página e peça explicações, tire dúvidas e crie questões de estudo com IA.',
+       feats:['Leitura de PDF direto no navegador','Seleção de trechos e regiões da página','Explicações e questões geradas por IA'],
+       note:'A IA requer login e está sujeita aos limites de uso disponíveis. Para 13 a 17 anos, o acesso depende de autorização por e-mail e supervisão do responsável. Indisponível para menores de 13 anos.',
+       url:'https://pdf.tramanovaapps.com.br/', cta:'Abrir PDF Studium'},
+      {id:'nst', name:'N Studium', icon:'assets/n-studium-logo.png', cats:['estudos'], cat:'Educação', tag:'Site oficial',
+       desc:'Uma plataforma de estudos com recursos de inteligência artificial, questões e revisões para apoiar sua aprendizagem.',
+       feats:['Recursos de inteligência artificial','Questões para praticar','Revisões para fixar o conteúdo'],
+       url:'https://nstudium.com.br', cta:'Conhecer N Studium'}
+    ];
+    const games = [
+      {color:'#e8602c', label:'Novo jogo em breve', hint:'Nosso primeiro jogo está sendo preparado.'},
+      {color:'#3e9c8f', label:'Em produção', hint:'Mais diversão chegando à prateleira.'},
+      {color:'#e9a93a', label:'Em breve', hint:'Fique de olho nas novidades.'}
+    ];
+    const shelves = [
+      {id:'apps', key:'estudos', title:'Estudos e educação', sub:'Para aprender melhor, no seu ritmo.'},
+      {id:'produtividade', key:'produtividade', title:'Produtividade', sub:'Ferramentas que facilitam o dia a dia.'},
+      {id:'jogos', key:'jogos', title:'Jogos', sub:'Diversão feita pela TramaNova. Os primeiros estão a caminho.'}
+    ];
+    const chips = [['todos','Tudo'],['estudos','Estudos'],['produtividade','Produtividade'],['jogos','Jogos']];
+    const pad = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.2 2L15 14H9l-1.8 2A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4Z" fill="#fff"/><circle cx="16" cy="12" r="1.2" fill="#2b1a33"/><path d="M7 11v3M5.5 12.5h3" stroke="#2b1a33" stroke-width="1.4" stroke-linecap="round"/></svg>';
+    const plus = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    let filter = 'todos', q = '';
+    const $ = id => document.getElementById(id);
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+    $('chips').innerHTML = chips.map(([k,l]) => `<button class="chip" data-k="${k}" aria-pressed="${k===filter}">${l}</button>`).join('');
+
+    const appTile = a => `<button class="tile" data-id="${a.id}" aria-label="Ver detalhes de ${a.name}">
+        <img class="ic" src="${a.icon}" width="72" height="72" alt="" loading="lazy">
+        <div><h3>${a.name}</h3><div class="cat">${a.cat}</div></div>
+        <p class="desc">${a.desc}</p>
+        <div class="foot"><span class="tag">${a.tag}</span><span class="get">Ver</span></div>
+      </button>`;
+    const gameTile = g => `<div class="tile ghost game">
+        <div class="ic" style="background:${g.color}">${pad}</div>
+        <div><h3>${g.label}</h3><div class="cat">Jogos</div></div>
+        <p class="desc">${g.hint}</p>
+      </div>`;
+    const soonTile = `<div class="tile ghost"><div class="ic">${plus}</div><div><h3>Novo app em breve</h3><div class="cat">Em desenvolvimento</div></div><p class="desc">Esta prateleira ainda tem espaço para o que vem por aí.</p></div>`;
+
+    function render(){
+      const nq = norm(q.trim());
+      const html = shelves.filter(s => filter==='todos' || filter===s.key).map(s => {
+        let items;
+        if (s.key==='jogos') items = nq && !'jogos'.includes(nq) ? '' : games.map(gameTile).join('');
+        else {
+          const list = apps.filter(a => a.cats.includes(s.key) && (!nq || norm(a.name+' '+a.desc+' '+a.cat).includes(nq)));
+          items = list.map(appTile).join('') + (list.length && !nq ? soonTile : '');
+        }
+        if (!items) return '';
+        return `<section class="shelf" id="${s.id}" aria-labelledby="h-${s.id}">
+          <div class="shelf-head"><div><h2 id="h-${s.id}">${s.title}</h2><p>${s.sub}</p></div>
+            <div class="arrows"><button data-dir="-1" data-t="tr-${s.id}" aria-label="Anterior">‹</button><button data-dir="1" data-t="tr-${s.id}" aria-label="Próximo">›</button></div></div>
+          <div class="track" id="tr-${s.id}" tabindex="0">${items}</div>
+          <div class="ledge" aria-hidden="true"></div>
+        </section>`;
+      }).join('');
+      $('shelves').innerHTML = html || '<p class="empty">Nada encontrado com essa busca. Tente outro nome.</p>';
+    }
+
+    function open(id){
+      const a = apps.find(x => x.id===id); if (!a) return;
+      $('dl-img').src = a.icon;
+      $('dl-title').textContent = a.name;
+      $('dl-tag').textContent = a.cat;
+      $('dl-body').innerHTML = `<p>${a.desc}</p><ul>${a.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
+        ${a.note ? `<p class="note">${a.note}</p>` : ''}
+        <a class="btn main" href="${a.url}" target="_blank" rel="noopener noreferrer">${a.cta} ↗</a>`;
+      $('dl').showModal();
+    }
+
+    $('chips').addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      filter = b.dataset.k;
+      document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c===b));
+      render();
+    });
+    $('q').addEventListener('input', e => { q = e.target.value; render(); });
+    $('shelves').addEventListener('click', e => {
+      const ar = e.target.closest('[data-dir]');
+      if (ar) { const t = $(ar.dataset.t); t.scrollBy({left: ar.dataset.dir * t.clientWidth * .8, behavior:'smooth'}); return; }
+      const t = e.target.closest('.tile[data-id]'); if (t) open(t.dataset.id);
+    });
+    $('shelves').addEventListener('keydown', e => {
+      const t = e.target.closest('.track'); if (!t) return;
+      if (e.key==='ArrowRight') t.scrollBy({left:260,behavior:'smooth'});
+      if (e.key==='ArrowLeft') t.scrollBy({left:-260,behavior:'smooth'});
+    });
+    $('dl-x').addEventListener('click', () => $('dl').close());
+    $('dl').addEventListener('click', e => { if (e.target===$('dl')) $('dl').close(); });
+    render();
+  }
+  </script>
 </body>
 </html>
