@@ -1,0 +1,24 @@
+name = "tramanova-pedidos"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "pedidos.tramanovaapps.com.br", custom_domain = true }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tramanova-pedidos"
+database_id = "COLE_AQUI_O_ID_DO_BANCO"
+
+# o painel é um arquivo HTML importado como texto
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[vars]
+# Domínio da sua equipe no Cloudflare Zero Trust, ex.: tramanova.cloudflareaccess.com
+ACCESS_TEAM = ""
+# "Application Audience (AUD) Tag" do aplicativo de acesso do painel
+ACCESS_AUD = ""

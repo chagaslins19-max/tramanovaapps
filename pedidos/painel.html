@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel de pedidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light dark;--bg:light-dark(#f3ebe0,#1c1524);--bg2:light-dark(#eadfce,#241b2e);--card:light-dark(#fffaf3,#2c2236);--ink:light-dark(#2b1a33,#f5ecf7);--muted:light-dark(#6d5a6f,#c5b5c8);--line:light-dark(#dccbb6,#3d3049);--plum:#3a2147;--accent:light-dark(#e8602c,#ff8a57);--shadow:light-dark(rgba(74,40,20,.12),rgba(0,0,0,.4))}
+    *{box-sizing:border-box;min-width:0}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",ui-sans-serif,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+    h1,h2,h3{font-family:Nunito,ui-rounded,sans-serif;margin:0;line-height:1.1}
+    p{margin:0}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+    .wrap{width:min(1100px,100%);margin:0 auto;padding-inline:max(4vw,16px)}
+    header{background:var(--plum);color:#fbeefa;padding-block:28px 22px}
+    header .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    header h1{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:900}
+    header p{color:#e6d3e6}
+    .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:20px}
+    .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;text-align:left;color:inherit;font:inherit;cursor:pointer;min-height:44px}
+    .stat b{display:block;font:900 1.8rem/1 Nunito,sans-serif;color:#ffb27a}
+    .stat span{font-size:.9rem;color:#e6d3e6}
+    .stat[aria-pressed=true]{background:#fbeefa;color:var(--plum)}
+    .stat[aria-pressed=true] span{color:var(--plum)}
+    .stat[aria-pressed=true] b{color:#e8602c}
+    .bar{display:flex;gap:10px;flex-wrap:wrap;padding-block:20px 10px;align-items:center}
+    .bar input{flex:1;min-width:200px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px "Nunito Sans",sans-serif;padding:0 18px}
+    button,.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 .95rem "Nunito Sans",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .list{display:grid;gap:14px;padding-bottom:48px}
+    .ped{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;box-shadow:0 6px 14px var(--shadow)}
+    .ped.novo{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent),0 6px 14px var(--shadow)}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.9rem;margin-bottom:6px}
+    .tag{font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--bg2);color:var(--ink)}
+    .ped h3{font-size:1.2rem;font-weight:800;margin-bottom:6px}
+    .ideia{white-space:pre-wrap;overflow-wrap:anywhere}
+    .contato{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.95rem}
+    .side{display:grid;gap:10px;align-content:start}
+    .side label{display:grid;gap:4px;font-weight:700;font-size:.88rem;color:var(--muted)}
+    select,textarea{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Nunito Sans",sans-serif;padding:8px 12px}
+    textarea{min-height:80px;resize:vertical}
+    .del{color:#c0392b;justify-self:start}
+    .sure{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.9rem}
+    .sure .yes{background:#c0392b;color:#fff;border-color:#c0392b}
+    .empty{background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:40px 20px;text-align:center;color:var(--muted)}
+    .empty h2{color:var(--ink);font-size:1.4rem;margin-bottom:6px}
+    .saved{font-size:.82rem;color:var(--muted);min-height:1.2em}
+    @media(max-width:760px){.ped{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div><h1>Pedidos da loja</h1><p>Tudo o que chegou pelo formulário "Peça um app" do site.</p></div>
+        <button id="reload" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)">Atualizar</button>
+      </div>
+      <div class="stats" id="stats" role="group" aria-label="Filtrar por status"></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar"><input id="busca" type="search" placeholder="Buscar por nome, ideia ou contato" aria-label="Buscar pedidos"></div>
+    <p class="saved" id="aviso" role="status"></p>
+    <div class="list" id="list"><div class="empty"><h2>Carregando pedidos...</h2></div></div>
+  </main>
+  <script>
+  {
+    const ST = [['novo','Novos'],['conversando','Conversando'],['orcamento','Orçamento enviado'],['fechado','Fechados'],['arquivado','Arquivados']];
+    const nomeSt = Object.fromEntries(ST.map(([k,l]) => [k,l]));
+    let peds = [], filtro = 'ativos', busca = '';
+    const $ = id => document.getElementById(id);
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const quando = iso => new Date(iso).toLocaleString('pt-BR', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+    const aviso = t => { $('aviso').textContent = t; clearTimeout(aviso.t); aviso.t = setTimeout(() => $('aviso').textContent = '', 3000); };
+
+    function linkContato(c){
+      if (!c) return '<span style="color:var(--muted)">Sem contato informado</span>';
+      const dig = c.replace(/\D/g,'');
+      if (/@/.test(c)) return `<span>${esc(c)}</span> <a class="btn" href="mailto:${esc(c)}">Responder por e-mail</a>`;
+      if (dig.length >= 10) return `<span>${esc(c)}</span> <a class="btn" href="https://wa.me/${dig.length <= 11 ? '55' + dig : dig}" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a>`;
+      return `<span>${esc(c)}</span>`;
+    }
+
+    function stats(){
+      const cont = k => peds.filter(p => p.status === k).length;
+      const ativos = peds.filter(p => p.status !== 'arquivado').length;
+      const itens = [['ativos','Ativos',ativos], ...ST.map(([k,l]) => [k,l,cont(k)])];
+      $('stats').innerHTML = itens.map(([k,l,n]) => `<button class="stat" data-k="${k}" aria-pressed="${k===filtro}"><b>${n}</b><span>${l}</span></button>`).join('')
+;
+    }
+
+    function render(){
+      stats();
+      const q = busca.toLowerCase();
+      const lista = peds.filter(p => (filtro === 'ativos' ? p.status !== 'arquivado' : p.status === filtro) && (!q || `${p.nome} ${p.ideia} ${p.contato}`.toLowerCase().includes(q)));
+      if (!peds.length) { $('list').innerHTML = '<div class="empty"><h2>Nenhum pedido ainda</h2><p>Quando alguém usar o formulário "Peça um app" no site, o pedido aparece aqui e você recebe um aviso no WhatsApp.</p></div>'; return; }
+      if (!lista.length) { $('list').innerHTML = '<div class="empty"><h2>Nada por aqui</h2><p>Nenhum pedido com esse filtro ou busca.</p></div>'; return; }
+      $('list').innerHTML = lista.map(p => `<article class="ped ${p.status==='novo'?'novo':''}" data-id="${Number(p.id)}">
+        <div>
+          <div class="meta"><span class="tag">${esc(p.tipo)}</span><span>${esc(quando(p.criado_em))}</span></div>
+          <h3>${esc(p.nome)}</h3>
+          <p class="ideia">${esc(p.ideia)}</p>
+          <div class="contato">${linkContato(p.contato)}</div>
+        </div>
+        <div class="side">
+          <label>Status<select data-f="status">${ST.map(([k,l]) => `<option value="${k}" ${k===p.status?'selected':''}>${l}</option>`).join('')}</select></label>
+          <label>Suas anotações<textarea data-f="nota" placeholder="Ex.: mandei orçamento de R$ 8.000">${esc(p.nota)}</textarea></label>
+          <button class="del" data-a="del">Apagar pedido</button>
+        </div>
+      </article>`).join('');
+    }
+
+    async function carregar(){
+      try {
+        const r = await fetch('/painel/api', {cache:'no-store'});
+        if (!r.ok) throw 0;
+        peds = await r.json();
+        render();
+      } catch { $('list').innerHTML = '<div class="empty"><h2>Não deu para carregar os pedidos</h2><p>Verifique sua conexão e toque em Atualizar.</p></div>'; }
+    }
+
+    async function salvar(id, dados){
+      const r = await fetch('/painel/api/' + id, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(dados)}).catch(() => null);
+      if (r && r.ok) { Object.assign(peds.find(p => p.id === id), dados); aviso('Salvo.'); return true; }
+      aviso('Não deu para salvar. Tente de novo.'); return false;
+    }
+
+    $('stats').addEventListener('click', e => { const b = e.target.closest('.stat'); if (!b) return; filtro = b.dataset.k; render(); });
+    $('busca').addEventListener('input', e => { busca = e.target.value; render(); });
+    $('reload').addEventListener('click', carregar);
+    $('list').addEventListener('change', async e => {
+      const f = e.target.dataset.f; if (f !== 'status') return;
+      const id = Number(e.target.closest('.ped').dataset.id);
+      if (await salvar(id, {status: e.target.value})) render();
+    });
+    $('list').addEventListener('focusout', e => {
+      if (e.target.dataset.f !== 'nota') return;
+      const id = Number(e.target.closest('.ped').dataset.id), p = peds.find(x => x.id === id);
+      if (p && e.target.value !== (p.nota || '')) salvar(id, {nota: e.target.value});
+    });
+    $('list').addEventListener('click', async e => {
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      const art = b.closest('.ped'), id = Number(art.dataset.id);
+      if (b.dataset.a === 'del') {
+        b.outerHTML = '<div class="sure"><span>Apagar de vez?</span><button class="yes" data-a="sim">Apagar</button><button data-a="nao">Cancelar</button></div>';
+      } else if (b.dataset.a === 'nao') render();
+      else if (b.dataset.a === 'sim') {
+        const r = await fetch('/painel/api/' + id, {method:'DELETE'}).catch(() => null);
+        if (r && r.ok) { peds = peds.filter(p => p.id !== id); aviso('Pedido apagado.'); render(); }
+        else aviso('Não deu para apagar. Tente de novo.');
+      }
+    });
+    carregar();
+  }
+  </script>
+</body>
+</html>
