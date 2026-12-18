@@ -452,7 +452,7 @@
 
     // Pedido de app: enviado ao WhatsApp da TramaNova pelo serviço em pedidos/worker.js.
     // O número fica guardado no Cloudflare e não aparece no site.
-    const ENDPOINT = 'https://pedidos.tramanovaapps.com.br';
+    const ENDPOINT = 'https://tramanova-pedidos.chagaslins19.workers.dev';
     $('f').addEventListener('submit', async e => {
       e.preventDefault();
       const f = e.target, ok = $('f-ok'), btn = $('f-send');

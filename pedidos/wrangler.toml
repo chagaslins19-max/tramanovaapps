@@ -8,7 +8,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "tramanova-pedidos"
-database_id = "COLE_AQUI_O_ID_DO_BANCO"
+database_id = "b11e3ae4-420a-44c7-b1bb-3e5347a2c20e"
 
 # o painel é um arquivo HTML importado como texto
 [[rules]]
@@ -17,6 +17,7 @@ globs = ["**/*.html"]
 fallthrough = true
 
 [vars]
+PAINEL_URL = "https://tramanova-pedidos.chagaslins19.workers.dev/painel"
 # Domínio da sua equipe no Cloudflare Zero Trust, ex.: tramanova.cloudflareaccess.com
 ACCESS_TEAM = ""
 # "Application Audience (AUD) Tag" do aplicativo de acesso do painel
