@@ -16,7 +16,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.png" type="image/png">
   <title>TramaNova Apps — Loja de apps e jogos</title>
-  <meta name="claude:search" content="Site da TramaNova Apps no formato de loja de aplicativos. Os apps ficam em prateleiras por categoria (estudos e produtividade) e há uma prateleira de jogos, com busca, filtros e uma janela de detalhes para cada app. Visual aconchegante com tons de areia, ameixa e laranja, prateleiras de madeira e ícones grandes, parecido com uma app store.">
+  <meta name="claude:search" content="Site da TramaNova Apps no formato de loja de aplicativos. Os apps ficam em prateleiras por categoria (estudos e produtividade) e há uma prateleira de jogos, com busca, filtros, uma janela de detalhes para cada app e um formulário para pedir um app novo. Visual aconchegante com tons de areia, ameixa e laranja, prateleiras de madeira e ícones grandes, parecido com uma app store.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
@@ -126,6 +126,22 @@
     .tile.game .ic svg{width:40px;height:40px}
     .empty{color:var(--muted);padding:30px 0}
 
+
+    /* Pedido */
+    .ask{padding-block:clamp(32px,5vw,64px)}
+    .ask-box{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);background:var(--accent);color:#fff;border-radius:30px;padding:clamp(24px,4vw,48px);box-shadow:0 20px 40px var(--shadow)}
+    .ask h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;margin-bottom:14px}
+    .ask-box>div>p{color:#ffe9dc;max-width:28em;margin-bottom:12px}
+    form{display:grid;gap:14px;background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,28px)}
+    form label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
+    form input,form select,form textarea{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Nunito Sans",sans-serif;padding:10px 14px}
+    form textarea{min-height:110px;resize:vertical}
+    .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+    form .btn{justify-self:start}
+    .ok{display:none;background:var(--bg2);border-radius:14px;padding:14px;font-size:.95rem}
+    .ok.show{display:grid;gap:10px}
+    .ok .btn{min-height:44px;font-size:.92rem}
+
     /* Sobre */
     .about{background:var(--bg2);margin-top:40px}
     .about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding-block:clamp(40px,6vw,80px);align-items:center}
@@ -154,13 +170,14 @@
     .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font-size:1.3rem;cursor:pointer}
 
     @media(max-width:860px){
-      .hero .wrap,.about .wrap{grid-template-columns:1fr}
+      .hero .wrap,.about .wrap,.ask-box{grid-template-columns:1fr}
       .links{display:none}
     }
     @media(max-width:560px){
       .brand b{display:none}
       .search{max-width:none}
       .arrows{display:none}
+      .two{grid-template-columns:1fr}
       .case .row{padding-inline:4px;gap:6px}
       .btns .btn{flex:1 1 auto}
       .case{padding:16px 10px 26px}
@@ -183,6 +200,7 @@
       <nav class="links" aria-label="Navegação principal">
         <a href="#apps">Apps</a>
         <a href="#jogos">Jogos</a>
+        <a href="#pedir">Pedir um app</a>
         <a href="#sobre">Sobre</a>
       </nav>
     </div>
@@ -220,6 +238,26 @@
       <div class="bar" role="group" aria-label="Filtrar por categoria" id="chips"></div>
       <div id="shelves"></div>
     </div>
+
+
+    <section id="pedir" class="wrap ask" aria-labelledby="t-pedir">
+      <div class="ask-box">
+        <div>
+          <h2 id="t-pedir">Não achou o que procurava? Peça um app.</h2>
+          <p>Conte qual aplicativo ou jogo você gostaria de ver na nossa loja. As melhores ideias podem virar o próximo item da prateleira.</p>
+        </div>
+        <form id="f" novalidate>
+          <div class="two">
+            <label for="f-nome">Seu nome<input id="f-nome" name="nome" autocomplete="name" required></label>
+            <label for="f-tipo">Você quer um<select id="f-tipo" name="tipo"><option>Aplicativo</option><option>Jogo</option></select></label>
+          </div>
+          <label for="f-ideia">Qual é a ideia?<textarea id="f-ideia" name="ideia" required placeholder="Ex.: um app para organizar meus horários de estudo"></textarea></label>
+          <label for="f-contato">Como falamos com você? (opcional)<input id="f-contato" name="contato" placeholder="E-mail ou WhatsApp"></label>
+          <button class="btn main" type="submit">Enviar pedido</button>
+          <div class="ok" id="f-ok" role="status"></div>
+        </form>
+      </div>
+    </section>
 
     <section id="sobre" class="about" aria-labelledby="t-sobre">
       <div class="wrap">
@@ -293,7 +331,7 @@
         <div><h3>${g.label}</h3><div class="cat">Jogos</div></div>
         <p class="desc">${g.hint}</p>
       </div>`;
-    const soonTile = `<div class="tile ghost"><div class="ic">${plus}</div><div><h3>Novo app em breve</h3><div class="cat">Em desenvolvimento</div></div><p class="desc">Esta prateleira ainda tem espaço para o que vem por aí.</p></div>`;
+    const soonTile = `<a class="tile ghost" href="#pedir" style="cursor:pointer;text-decoration:none"><div class="ic">${plus}</div><div><h3>Peça um app</h3><div class="cat">Sua ideia na prateleira</div></div><p class="desc">Ainda tem espaço aqui. Conte qual app você gostaria de ver na loja.</p></a>`;
 
     function render(){
       const nq = norm(q.trim());
@@ -345,6 +383,35 @@
     });
     $('dl-x').addEventListener('click', () => $('dl').close());
     $('dl').addEventListener('click', e => { if (e.target===$('dl')) $('dl').close(); });
+
+    // Pedido de app: defina CONTATO com o e-mail que recebe os pedidos.
+    const CONTATO = '';
+    $('f').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, ok = $('f-ok');
+      if (!f.nome.value.trim() || !f.ideia.value.trim()) { ok.className='ok show'; ok.textContent='Preencha seu nome e a ideia do app.'; return; }
+      const texto = `Pedido de ${f.tipo.value.toLowerCase()} para a loja TramaNova\n\nNome: ${f.nome.value.trim()}\nIdeia: ${f.ideia.value.trim()}\nContato: ${f.contato.value.trim() || 'não informado'}`;
+      ok.className = 'ok show';
+      ok.innerHTML = '';
+      const p = document.createElement('p');
+      if (CONTATO) {
+        const a = document.createElement('a');
+        a.className = 'btn main';
+        a.href = `mailto:${CONTATO}?subject=${encodeURIComponent('Pedido de app para a loja')}&body=${encodeURIComponent(texto)}`;
+        a.textContent = 'Abrir meu e-mail para enviar';
+        p.textContent = `Seu pedido está pronto. Toque abaixo para enviar pelo seu e-mail, ou copie e mande para ${CONTATO}.`;
+        ok.append(p, a);
+        location.href = a.href;
+      } else {
+        p.textContent = 'Seu pedido está pronto. Copie o texto para enviar à equipe.';
+        ok.append(p);
+      }
+      const c = document.createElement('button');
+      c.type = 'button'; c.className = 'btn ghost'; c.style.cssText = 'background:var(--card);color:var(--ink);border:1px solid var(--line)';
+      c.textContent = 'Copiar pedido';
+      c.addEventListener('click', () => navigator.clipboard.writeText(texto).then(() => c.textContent = 'Copiado', () => c.textContent = 'Não deu para copiar'));
+      ok.append(c);
+    });
     render();
   }
   </script>
