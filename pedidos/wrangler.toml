@@ -19,6 +19,6 @@ fallthrough = true
 [vars]
 PAINEL_URL = "https://tramanova-pedidos.chagaslins19.workers.dev/painel"
 # Domínio da sua equipe no Cloudflare Zero Trust, ex.: tramanova.cloudflareaccess.com
-ACCESS_TEAM = ""
+ACCESS_TEAM = "throbbing-queen-1fc7.cloudflareaccess.com"
 # "Application Audience (AUD) Tag" do aplicativo de acesso do painel
-ACCESS_AUD = ""
+ACCESS_AUD = "cf8cc192143c0a99239af99294458dc86c72b7b9311ecb2c78e9cccd0dad7d13"
