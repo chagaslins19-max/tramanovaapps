@@ -2,9 +2,8 @@ name = "tramanova-pedidos"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
-routes = [
-  { pattern = "pedidos.tramanovaapps.com.br", custom_domain = true }
-]
+# O serviço fica num endereço do Cloudflare terminado em workers.dev
+workers_dev = true
 
 [[d1_databases]]
 binding = "DB"

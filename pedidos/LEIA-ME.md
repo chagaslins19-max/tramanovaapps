@@ -1,6 +1,6 @@
 # Pedidos da loja TramaNova
 
-Este serviço recebe os pedidos do formulário "Peça um app" do site, guarda tudo num banco de dados do Cloudflare (D1), avisa no seu WhatsApp e mostra os pedidos num painel privado em `https://pedidos.tramanovaapps.com.br/painel`.
+Este serviço recebe os pedidos do formulário "Peça um app" do site, guarda tudo num banco de dados do Cloudflare (D1), avisa no seu WhatsApp e mostra os pedidos num painel privado em `https://tramanova-pedidos.<sua-conta>.workers.dev/painel` (o endereço exato aparece no fim do `npx wrangler deploy`).
 
 O seu número de WhatsApp e a chave do CallMeBot ficam guardados como segredos no Cloudflare. Eles nunca aparecem no site nem neste repositório.
 
@@ -28,7 +28,7 @@ No Terminal do Mac, dentro da pasta `pedidos` do repositório:
    `npx wrangler secret put CALLMEBOT_KEY`
 6. Publique o serviço:
    `npx wrangler deploy`
-   Isso já liga o endereço `pedidos.tramanovaapps.com.br`.
+   No fim ele mostra o endereço do serviço (termina em `workers.dev`). Esse endereço precisa estar em `ENDPOINT` no `index.html` do site.
 
 ## Proteger o painel com login
 
@@ -36,7 +36,7 @@ O painel só abre depois que o Cloudflare Access confirma que é você. Sem os p
 
 1. No painel do Cloudflare, abra **Zero Trust** (o plano gratuito basta). Na primeira vez ele pede um nome de equipe, por exemplo `tramanova`.
 2. Vá em **Access > Applications > Add an application > Self-hosted**.
-3. Domínio: `pedidos.tramanovaapps.com.br`, caminho: `painel`.
+3. Domínio: o endereço `workers.dev` do serviço, caminho: `painel`.
 4. Crie uma política **Allow** com **Emails** igual ao seu e-mail. O login é por um código enviado ao seu e-mail.
 5. Depois de salvar, copie o **Application Audience (AUD) Tag** do aplicativo.
 6. Em `wrangler.toml`, preencha:
@@ -44,4 +44,4 @@ O painel só abre depois que o Cloudflare Access confirma que é você. Sem os p
    - `ACCESS_AUD = "a tag que você copiou"`
 7. Rode `npx wrangler deploy` de novo.
 
-Pronto: abra `https://pedidos.tramanovaapps.com.br/painel`, entre com o código do e-mail e os pedidos aparecem lá.
+Pronto: abra o endereço do serviço com `/painel` no fim, entre com o código do e-mail e os pedidos aparecem lá.

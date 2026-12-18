@@ -51,7 +51,7 @@ async function acessoValido(req, env) {
 // ---------- Aviso no WhatsApp ----------
 async function avisar(env, ped) {
   if (!env.WHATSAPP_PHONE || !env.CALLMEBOT_KEY) return;
-  const texto = `Novo pedido na loja TramaNova\n\n${ped.tipo}: ${ped.ideia.slice(0, 300)}${ped.ideia.length > 300 ? '...' : ''}\n\nDe: ${ped.nome}\nContato: ${ped.contato || 'não informado'}\n\nVeja no painel: https://pedidos.tramanovaapps.com.br/painel`;
+  const texto = `Novo pedido na loja TramaNova\n\n${ped.tipo}: ${ped.ideia.slice(0, 300)}${ped.ideia.length > 300 ? '...' : ''}\n\nDe: ${ped.nome}\nContato: ${ped.contato || 'não informado'}\n\nVeja no painel: ${env.PAINEL_URL || 'seu painel de pedidos'}`;
   const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(env.WHATSAPP_PHONE)}&text=${encodeURIComponent(texto)}&apikey=${encodeURIComponent(env.CALLMEBOT_KEY)}`;
   try { await fetch(url); } catch {}
 }
