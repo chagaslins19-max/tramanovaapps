@@ -85,6 +85,9 @@
     .case .lamp{position:absolute;left:50%;top:0;width:60%;height:70%;transform:translateX(-50%);background:radial-gradient(ellipse at top,rgba(255,200,140,.28),transparent 70%);pointer-events:none}
     .case figure{margin:0;display:grid;justify-items:center;gap:6px;position:relative}
     .case figure img{width:clamp(64px,8vw,92px);height:clamp(64px,8vw,92px);border-radius:24%;object-fit:cover;background:#fff;box-shadow:0 10px 18px rgba(0,0,0,.35)}
+    .shelf-item{display:block;text-decoration:none;color:inherit;border-radius:16px;transition:transform .18s}
+    .shelf-item:hover{transform:translateY(-4px)}
+    .shelf-item:focus-visible{outline-color:#ffb27a;outline-offset:6px}
     .case figcaption{font:700 .8rem Nunito,sans-serif;color:#f1dcef;white-space:nowrap}
     .box{width:clamp(58px,7vw,80px);aspect-ratio:3/4;border-radius:10px;display:grid;place-items:center;box-shadow:0 10px 18px rgba(0,0,0,.35);position:relative}
     .box svg{width:55%;height:55%}
@@ -217,7 +220,7 @@
       .btns .btn{flex:1 1 auto}
       .case{padding:16px 10px 26px}
     }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.tile{transition:none}.btn:hover,.tile:hover{transform:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.tile,.shelf-item{transition:none}.btn:hover,.tile:hover,.shelf-item:hover{transform:none}}
   </style>
 </head>
 <body>
@@ -246,25 +249,21 @@
     <section class="hero" aria-labelledby="t-hero">
       <div class="wrap">
         <div>
-          <span class="pill"><i></i>Destaque da loja</span>
+          <span class="pill"><i></i>Loja TramaNova</span>
           <h1 id="t-hero">Puxe uma cadeira e escolha seu próximo app.</h1>
-          <p class="lead">Na TramaNova Apps, cada aplicativo tem seu lugar na prateleira. Comece pelo PDF Studium: abra seu PDF e estude com ajuda da inteligência artificial, direto no navegador.</p>
-          <div class="btns">
-            <a class="btn main" href="https://pdf.tramanovaapps.com.br/" target="_blank" rel="noopener noreferrer">Abrir PDF Studium ↗</a>
-            <a class="btn ghost" href="#loja">Ver prateleiras</a>
-          </div>
+          <p class="lead">Na TramaNova Apps, cada aplicativo tem seu lugar na prateleira. Toque em um deles para abrir, ou peça um app feito sob medida para você.</p>
         </div>
         <div class="case" aria-label="Estante com os apps da TramaNova">
           <div class="lamp" aria-hidden="true"></div>
           <div class="row">
-            <figure><img src="assets/pdf-studium-icon.png" width="92" height="92" alt=""><figcaption>PDF Studium</figcaption></figure>
+            <a class="shelf-item" href="https://pdf.tramanovaapps.com.br/" target="_blank" rel="noopener noreferrer"><figure><img src="assets/pdf-studium-icon.png" width="92" height="92" alt=""><figcaption>PDF Studium</figcaption></figure></a>
             <svg class="plant" viewBox="0 0 44 70" aria-hidden="true"><path d="M22 44C10 38 6 24 10 12c8 6 12 18 12 32Z" fill="#6fbf8f"/><path d="M22 44c12-6 16-20 12-32-8 6-12 18-12 32Z" fill="#4f9f72"/><path d="M8 44h28l-4 24H12Z" fill="#e8602c"/><path d="M8 44h28v5H8Z" fill="#ff9a5c"/></svg>
-            <figure><img src="assets/n-studium-logo.png" width="92" height="92" alt=""><figcaption>N Studium</figcaption></figure>
+            <a class="shelf-item" href="https://nstudium.com.br" target="_blank" rel="noopener noreferrer"><figure><img src="assets/n-studium-logo.png" width="92" height="92" alt=""><figcaption>N Studium</figcaption></figure></a>
           </div>
           <div class="row">
-            <figure><div class="box a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19Z" fill="#fff"/><path d="M14 7l3 3" stroke="#e8602c" stroke-width="1.6"/></svg><span class="soon">Peça o seu</span></div><figcaption>Sob medida</figcaption></figure>
-            <figure><a href="https://semfuro.tramanovaapps.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Abrir SemFuro"><img src="assets/semfuro-icon.svg" width="92" height="92" alt=""><span class="soon">Novo</span></a><figcaption>SemFuro</figcaption></figure>
-            <figure><div class="box c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="#fff"/><rect x="13" y="4" width="7" height="7" rx="2" fill="#fff" opacity=".7"/><rect x="4" y="13" width="7" height="7" rx="2" fill="#fff" opacity=".7"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#fff"/></svg></div><figcaption>Apps</figcaption></figure>
+            <a class="shelf-item" href="#pedir"><figure><div class="box a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19Z" fill="#fff"/><path d="M14 7l3 3" stroke="#e8602c" stroke-width="1.6"/></svg><span class="soon">Peça o seu</span></div><figcaption>Sob medida</figcaption></figure></a>
+            <a class="shelf-item" href="https://semfuro.tramanovaapps.com.br/" target="_blank" rel="noopener noreferrer"><figure><img src="assets/semfuro-icon.svg" width="92" height="92" alt=""><span class="soon">Novo</span><figcaption>SemFuro</figcaption></figure></a>
+            <a class="shelf-item" href="#loja"><figure><div class="box c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="#fff"/><rect x="13" y="4" width="7" height="7" rx="2" fill="#fff" opacity=".7"/><rect x="4" y="13" width="7" height="7" rx="2" fill="#fff" opacity=".7"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#fff"/></svg></div><figcaption>Apps</figcaption></figure></a>
           </div>
         </div>
       </div>
